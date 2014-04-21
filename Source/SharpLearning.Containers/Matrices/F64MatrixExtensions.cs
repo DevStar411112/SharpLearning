@@ -4,6 +4,19 @@ namespace SharpLearning.Containers.Matrices
 {
     public static class F64MatrixExtensions
     {
+
+        /// <summary>
+        /// Converts F64Matrix to StringMatrix
+        /// </summary>
+        /// <param name="matrix"></param>
+        /// <returns></returns>
+        public static StringMatrix ToStringMatrix(this F64Matrix matrix)
+        {
+            var stringFeatures = Array.ConvertAll(matrix.GetFeatureArray(), FloatingPointConversion.ToString);
+            return new StringMatrix(stringFeatures, matrix.GetNumberOfRows(), matrix.GetNumberOfColumns());
+        }
+
+
         /// <summary>
         /// Combines vector1 and vector2 columnwise. Vector2 is added to the end of vector1 
         /// </summary>
