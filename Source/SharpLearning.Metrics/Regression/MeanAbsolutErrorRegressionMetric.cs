@@ -4,13 +4,19 @@ namespace SharpLearning.Metrics.Regression
 {
     public sealed class MeanAbsolutErrorRegressionMetric : IRegressionMetric
     {
-        public double Error(double[] targets, double[] predicted)
+        /// <summary>
+        /// Calculates the mean absolute error between the targets and predictions e = Sum(abs(t - p))/length(t) 
+        /// </summary>
+        /// <param name="targets"></param>
+        /// <param name="predictions"></param>
+        /// <returns></returns>
+        public double Error(double[] targets, double[] predictions)
         {
             var meanSquareError = 0.0;
             for (int i = 0; i < targets.Length; ++i)
             {
                 var targetValue = targets[i];
-                var estimate = predicted[i];
+                var estimate = predictions[i];
                 var error = Math.Abs(targetValue - estimate);
                 meanSquareError += error;
             }
