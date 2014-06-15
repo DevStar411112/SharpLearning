@@ -6,7 +6,9 @@ using System.Linq;
 namespace SharpLearning.DecisionTrees.LeafFactories
 {
     /// <summary>
-    /// Uses majority vote for leaf value calculation
+    /// Uses majority vote for leaf value calculation. 
+    /// Uses class frequencies directly for probability estimates.
+    /// This is the best approach when using trees in ensembles like bagging, random forest and boosting.
     /// </summary>
     public sealed class ClassificationLeafFactory : ILeafFactory
     {
