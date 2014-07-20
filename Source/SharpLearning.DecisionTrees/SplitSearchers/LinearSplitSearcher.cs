@@ -11,7 +11,8 @@ namespace SharpLearning.DecisionTrees.SplitSearchers
         readonly double m_minimumLeafWeight;
 
         /// <summary>
-        /// Searches for the best split using a brute force approach. 
+        /// Searches for the best split using a brute force approach. The searcher only considers splits 
+        /// when both the threshold value and the target value has changed.  
         /// The implementation assumes that the features and targets have been sorted
         /// together using the features as sort criteria
         /// </summary>
@@ -22,7 +23,8 @@ namespace SharpLearning.DecisionTrees.SplitSearchers
         }
 
         /// <summary>
-        /// Searches for the best split using a brute force approach. 
+        /// Searches for the best split using a brute force approach. The searcher only considers splits 
+        /// when both the threshold value and the target value has changed.  
         /// The implementation assumes that the features and targets have been sorted
         /// together using the features as sort criteria
         /// </summary>
@@ -36,7 +38,8 @@ namespace SharpLearning.DecisionTrees.SplitSearchers
 
 
         /// <summary>
-        /// Searches for the best split using a brute force approach. 
+        /// Searches for the best split using a brute force approach. The searcher only considers splits 
+        /// when both the threshold value and the target value has changed.
         /// The implementation assumes that the features and targets have been sorted
         /// together using the features as sort criteria
         /// </summary>

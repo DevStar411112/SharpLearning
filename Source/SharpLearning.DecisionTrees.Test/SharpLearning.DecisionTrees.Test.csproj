@@ -75,6 +75,7 @@
     </Compile>
     <Compile Include="SplitSearchers\BinarySplitSearcherTest.cs" />
     <Compile Include="SplitSearchers\FeatureSplitTest.cs" />
+    <Compile Include="SplitSearchers\OnlyUniqueThresholdsSplitSearcherTest.cs" />
     <Compile Include="SplitSearchers\SplitResultTest.cs" />
     <Compile Include="SplitSearchers\LinearSplitSearcherTest.cs" />
   </ItemGroup>
