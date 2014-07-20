@@ -76,7 +76,6 @@ namespace SharpLearning.DecisionTrees.Test.ImpurityCalculators
             var parentInterval = Interval1D.Create(0, values.Length);
 
             var sut = new GiniClasificationImpurityCalculator(unique, values, new double[0], parentInterval);
-            var impurity = sut.NodeImpurity();
 
             sut.Update(50);
             var actual = sut.NodeImpurity();
