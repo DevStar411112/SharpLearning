@@ -1,9 +1,6 @@
 ﻿using SharpLearning.Containers.Matrices;
-using SharpLearning.DecisionTrees.ImpurityCalculators;
 using SharpLearning.DecisionTrees.Learners;
 using SharpLearning.DecisionTrees.Models;
-using SharpLearning.DecisionTrees.SplitSearchers;
-using SharpLearning.Metrics.Entropy;
 using SharpLearning.RandomForest.Models;
 using SharpLearning.Threading;
 using System;
