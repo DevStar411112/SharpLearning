@@ -145,9 +145,6 @@ namespace SharpLearning.RandomForest.Learners
         void CreateTreeModel(F64Matrix observations, double[] targets, int[] indices, Random random, 
             ConcurrentBag<ClassificationDecisionTreeModel> models, ConcurrentQueue<int> workItems)
         {
-            //var learner = new ClassificationDecisionTreeLearner(m_maximumTreeDepth, m_minimumSplitSize, m_featuresPrSplit,
-            //    m_minimumInformationGain, random.Next());
-
             var learner = new DecisionTreeLearner(m_maximumTreeDepth,
                 m_featuresPrSplit,
                 m_minimumInformationGain,
