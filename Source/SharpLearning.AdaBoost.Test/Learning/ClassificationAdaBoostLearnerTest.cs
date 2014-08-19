@@ -1,9 +1,9 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SharpLearning.AdaBoost.Learning;
 using SharpLearning.AdaBoost.Test.Properties;
+using SharpLearning.Containers;
 using SharpLearning.InputOutput.Csv;
 using SharpLearning.Metrics.Classification;
-using SharpLearning.Containers;
 using System;
 using System.IO;
 using System.Linq;
@@ -66,7 +66,7 @@ namespace SharpLearning.AdaBoost.Test.Learning
             var model = sut.Learn(observations, targets, indices);
             var predictions = model.Predict(observations);
             var indexedPredictions = predictions.GetIndices(indices);
-            var indexedTargets = predictions.GetIndices(indices);
+            var indexedTargets = targets.GetIndices(indices);
 
             var evaluator = new TotalErrorClassificationMetric<double>();
             var actual = evaluator.Error(indexedTargets, indexedPredictions);
