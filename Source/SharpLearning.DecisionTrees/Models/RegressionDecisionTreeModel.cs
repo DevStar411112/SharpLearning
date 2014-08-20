@@ -11,14 +11,14 @@ namespace SharpLearning.DecisionTrees.Models
     /// </summary>
     public sealed class RegressionDecisionTreeModel
     {
-        readonly BinaryTree m_root;
+        public readonly BinaryTree Tree;
         readonly double[] m_variableImportance;
 
-        public RegressionDecisionTreeModel(BinaryTree root)
+        public RegressionDecisionTreeModel(BinaryTree tree)
         {
-            if (root == null) { throw new ArgumentNullException("root"); }
-            m_root = root;
-            m_variableImportance = m_root.VariableImportance;
+            if (tree == null) { throw new ArgumentNullException("root"); }
+            Tree = tree;
+            m_variableImportance = Tree.VariableImportance;
         }
 
         /// <summary>
@@ -28,7 +28,7 @@ namespace SharpLearning.DecisionTrees.Models
         /// <returns></returns>
         public double Predict(double[] observation)
         {
-            return m_root.Predict(observation);
+            return Tree.Predict(observation);
         }
 
         /// <summary>
@@ -42,7 +42,7 @@ namespace SharpLearning.DecisionTrees.Models
             var predictions = new double[rows];
             for (int i = 0; i < rows; i++)
             {
-                predictions[i] = m_root.Predict(observations.GetRow(i));
+                predictions[i] = Tree.Predict(observations.GetRow(i));
             }
 
             return predictions;
@@ -59,7 +59,7 @@ namespace SharpLearning.DecisionTrees.Models
             var predictions = new double[indices.Length];
             for (int i = 0; i < indices.Length; i++)
             {
-                predictions[i] = m_root.Predict(observations.GetRow(indices[i]));
+                predictions[i] = Tree.Predict(observations.GetRow(indices[i]));
             }
 
             return predictions;
