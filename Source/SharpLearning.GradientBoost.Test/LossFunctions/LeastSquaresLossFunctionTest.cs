@@ -73,7 +73,7 @@ namespace SharpLearning.GradientBoost.Test.LossFunctions
             sut.NegativeGradient(targets, actual, residuals, indices);
 
             var model = new RegressionDecisionTreeLearner().Learn(observations, residuals);
-            sut.UpdateModel(model.Tree, observations, actual, indices);
+            sut.UpdateModel(model.Tree, observations, targets, actual, indices);
 
             var expected = new double[] { 1.67874113, 1.49681393, 1.79464883, 1.72092353, 1.48365333, 1.65670403,
                                           1.81799803, 1.60223083, 1.69992903, 1.60861433};
