@@ -29,6 +29,7 @@ namespace SharpLearning.GradientBoost.LossFunctions
         /// <param name="learningRate"></param>
         public LeastAbsoluteErrorLossFunction(double learningRate)
         {
+            if (learningRate <= 0.0) { throw new ArgumentException("Learning rate must larger than 0.0"); }
             m_learningRate = learningRate;
         }
 
