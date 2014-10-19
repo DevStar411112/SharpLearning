@@ -18,7 +18,7 @@ namespace SharpLearning.Metrics.Classification
         }
 
         /// <summary>
-        /// Calculates the recall metric (TP/(TP + FN)) on a multi label or binary classification problem
+        /// Calculates the recall metric (TP/(TP + FN)) on a binary classification problem
         /// </summary>
         /// <param name="targets"></param>
         /// <param name="predictions"></param>
@@ -51,6 +51,11 @@ namespace SharpLearning.Metrics.Classification
                 {
                     falseNegatives++;
                 }
+            }
+
+            if (truePositives + falseNegatives == 0)
+            {
+                return 0.0;
             }
             
             return (double)truePositives / ((double)truePositives + (double)falseNegatives);
