@@ -45,6 +45,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Arithmetic\MatrixMultiplication.cs" />
+    <Compile Include="Arithmetic\MatrixSubtraction.cs" />
+    <Compile Include="Arithmetic\MatrixTranspose.cs" />
     <Compile Include="ArrayExtensions.cs" />
     <Compile Include="ProbabilityPrediction.cs" />
     <Compile Include="Properties\AssemblyVersion.cs" />

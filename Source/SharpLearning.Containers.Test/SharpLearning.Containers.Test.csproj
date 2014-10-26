@@ -59,6 +59,9 @@
     <Compile Include="..\SharpLearning.Containers\Properties\AssemblyVersion.cs">
       <Link>Properties\AssemblyVersion.cs</Link>
     </Compile>
+    <Compile Include="Arithmetic\F64MatrixMultiplicationTest.cs" />
+    <Compile Include="Arithmetic\MatrixSubtractionTest.cs" />
+    <Compile Include="Arithmetic\MatrixTransposeTest.cs" />
     <Compile Include="ArrayExtensionsTest.cs" />
     <Compile Include="FloatingPointConversionTest.cs" />
     <Compile Include="Matrices\F64MatrixExtensionsTest.cs" />
