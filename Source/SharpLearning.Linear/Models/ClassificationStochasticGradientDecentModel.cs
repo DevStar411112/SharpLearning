@@ -1,4 +1,5 @@
-﻿using SharpLearning.Containers.Matrices;
+﻿using SharpLearning.Containers;
+using SharpLearning.Containers.Matrices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +11,16 @@ namespace SharpLearning.Linear.Models
     /// </summary>
     public sealed class ClassificationStochasticGradientDecentModel
     {
-        readonly double[] m_weights;
+        readonly Dictionary<double, BinaryClassificationStochasticGradientDecentModel> m_models;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="weights">Weights foreach parameter including bias at index 0</param>
-        public ClassificationStochasticGradientDecentModel(double[] weights)
+        public ClassificationStochasticGradientDecentModel(Dictionary<double, BinaryClassificationStochasticGradientDecentModel> models)
         {
-            if (weights == null) { throw new ArgumentNullException("weights"); }
-            m_weights = weights;
+            if (models == null) { throw new ArgumentNullException("models"); }
+            m_models = models;
         }
 
         /// <summary>
@@ -29,22 +30,10 @@ namespace SharpLearning.Linear.Models
         /// <returns></returns>
         public double Predict(double[] observation)
         {
-            var prediction = 1.0 * m_weights[0]; // bias
-            for (int i = 0; i < observation.Length; i++)
-            {
-                prediction += m_weights[i + 1] * observation[i];
-            }
+            var props = m_models.Select(m => new { Target = m.Key, Probability = m.Value.PredictProbability(observation).Probabilities[1.0] })
+                .OrderByDescending(m => m.Probability).ToArray();
 
-            var probabilty = Sigmoid(prediction);
-
-            if (probabilty >= 0.5)
-            {
-                return 1.0;
-            }
-            else
-            {
-                return 0.0;
-            }
+            return props.First().Target;
         }
 
         double Sigmoid(double z)
@@ -69,6 +58,40 @@ namespace SharpLearning.Linear.Models
         }
 
         /// <summary>
+        /// Predicts a single observation with probabilities
+        /// </summary>
+        /// <param name="observation"></param>
+        /// <returns></returns>
+        public ProbabilityPrediction PredictProbability(double[] observation)
+        {
+            var probabilities = m_models.Select(m => new { Target = m.Key, Probability = 
+                m.Value.PredictProbability(observation).Probabilities[1.0] })
+                .ToDictionary(p => p.Target, p => p.Probability);
+
+            var prediction = probabilities.OrderByDescending(p => p.Value)
+                .First().Key;
+
+            return new ProbabilityPrediction(prediction, probabilities);
+        }
+
+        /// <summary>
+        /// Predicts a set of observations with probabilities
+        /// </summary>
+        /// <param name="observations"></param>
+        /// <returns></returns>
+        public ProbabilityPrediction[] PredictProbability(F64Matrix observations)
+        {
+            var rows = observations.GetNumberOfRows();
+            var predictions = new ProbabilityPrediction[rows];
+            for (int i = 0; i < rows; i++)
+            {
+                predictions[i] = PredictProbability(observations.GetRow(i));
+            }
+
+            return predictions;
+        }
+
+        /// <summary>
         /// Returns the rescaled (0-100) and sorted variable importance scores with corresponding name.
         /// Note that model importances ClassificationStochasticGradientDecentModel are only valid 
         /// if features have been scaled to equal range, like 0-1, before training 
@@ -77,8 +100,7 @@ namespace SharpLearning.Linear.Models
         /// <returns></returns>
         public Dictionary<string, double> GetVariableImportance(Dictionary<string, int> featureNameToIndex)
         {
-            var importances = m_weights
-                .Select(w => Math.Abs(w)).ToArray();
+            var importances = GetRawVariableImportance();
 
             var max = importances.Max();
 
@@ -99,7 +121,20 @@ namespace SharpLearning.Linear.Models
         /// <returns></returns>
         public double[] GetRawVariableImportance()
         {
-            return m_weights.Select(w => Math.Abs(w)).ToArray();
+            var importances = new double[m_models.First().Value.GetRawVariableImportance().Length];
+            foreach (var model in m_models.Values)
+            {
+                var modelImportances = model.GetRawVariableImportance();
+                for (int i = 0; i < importances.Length; i++)
+                {
+                    if(importances[i] < modelImportances[i])
+                    {
+                        importances[i] = modelImportances[i];
+                    }
+                }
+            }
+
+            return importances;
         }
     }
 }
