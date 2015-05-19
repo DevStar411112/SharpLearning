@@ -108,13 +108,12 @@ namespace SharpLearning.GradientBoost.GBM
             var residuals = new double[targets.Length];
 
             var allIndices = Enumerable.Range(0, targets.Length).ToArray();
-
             
             for (int iteration = 1; iteration < m_iterations; iteration++)
             {
                 for (int j = 0; j < targets.Length; j++)
                 {
-                    residuals[j] = NegativeGradient(targets[j], predictions[j]);
+                    residuals[j] = m_loss.NegativeGradient(targets[j], predictions[j]);
                 }
 
                 var sampleSize = targets.Length;
@@ -135,17 +134,6 @@ namespace SharpLearning.GradientBoost.GBM
             }
 
             return new GBMGradientBoostRegressorModel(trees, m_learningRate);
-        }
-
-        /// <summary>
-        /// The negative gradient (least square)
-        /// </summary>
-        /// <param name="target"></param>
-        /// <param name="prediction"></param>
-        /// <returns></returns>
-        double NegativeGradient(double target, double prediction)
-        {
-            return target - prediction;
         }
 
         /// <summary>
