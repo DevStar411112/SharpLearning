@@ -53,7 +53,7 @@ namespace SharpLearning.GradientBoost.Test.GBM
             var evaluator = new MeanAbsolutErrorRegressionMetric();
             var actual = evaluator.Error(indexedTargets, indexedPredictions);
 
-            Assert.AreEqual(0.34945359670803455, actual, 0.0001);
+            Assert.AreEqual(0.34134304639324115, actual, 0.0001);
         }
 
         [TestMethod]
@@ -78,7 +78,7 @@ namespace SharpLearning.GradientBoost.Test.GBM
             var evaluator = new MeanAbsolutErrorRegressionMetric();
             var actual = evaluator.Error(indexedTargets, indexedPredictions);
 
-            Assert.AreEqual(0.41382849800313054, actual, 0.0001);
+            Assert.AreEqual(0.41246374405350877, actual, 0.0001);
         }
 
         [TestMethod]
@@ -96,7 +96,7 @@ namespace SharpLearning.GradientBoost.Test.GBM
             var evaluator = new MeanSquaredErrorRegressionMetric();
             var actual = evaluator.Error(targets, predictions);
 
-            Assert.AreEqual(0.033410130877677545, actual, 0.0001);
+            Assert.AreEqual(0.033412842952357739, actual, 0.0001);
         }
 
         [TestMethod]
@@ -121,7 +121,7 @@ namespace SharpLearning.GradientBoost.Test.GBM
             var evaluator = new MeanAbsolutErrorRegressionMetric();
             var actual = evaluator.Error(indexedTargets, indexedPredictions);
 
-            Assert.AreEqual(0.34945359670803455, actual, 0.0001);
+            Assert.AreEqual(0.34134304639324115, actual, 0.0001);
         }
     }
 }
