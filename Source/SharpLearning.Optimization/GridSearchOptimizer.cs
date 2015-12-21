@@ -9,7 +9,7 @@ namespace SharpLearning.Optimization
     /// <summary>
     /// Simple grid search that tries all combinations of the provided parameters
     /// </summary>
-    public sealed class GridSearchOptimizer
+    public sealed class GridSearchOptimizer : IOptimizer
     {
         readonly int m_maxDegreeOfParallelism;
         readonly double[][] m_parameters;
