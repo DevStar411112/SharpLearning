@@ -70,7 +70,7 @@ namespace SharpLearning.Ensemble.Learners
         }
 
         /// <summary>
-        /// /// Learns a stacking classification ensemble on the provided indices
+        /// Learns a stacking classification ensemble on the provided indices
         /// </summary>
         /// <param name="observations"></param>
         /// <param name="targets"></param>
