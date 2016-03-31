@@ -30,7 +30,7 @@ namespace SharpLearning.Ensemble.Learners
         /// <param name="learners">Learners in the ensemble</param>
         /// <param name="crossValidation">Cross validation method</param>
         /// <param name="ensembleStrategy">Strategy on how to combine the models</param>
-        /// <param name="ensembleSelection">Enemble selection method used to find the beset subset of models</param>
+        /// <param name="ensembleSelection">Ensemble selection method used to find the beset subset of models</param>
         public RegressionModelSelectingEnsembleLearner(IIndexedLearner<double>[] learners, ICrossValidation<double> crossValidation,
             IRegressionEnsembleStrategy ensembleStrategy, IRegressionEnsembleSelection ensembleSelection)
             : this(learners, crossValidation, () => ensembleStrategy, ensembleSelection)
