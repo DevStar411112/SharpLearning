@@ -52,9 +52,7 @@ namespace SharpLearning.Ensemble.EnsembleSelectors
                     " is smaller than number of models to select: " + m_numberOfModelsToSelect);
             }
 
-            var initialRanking = GetInitialRanking(crossValidatedModelPredictions, targets);
-
-            m_remainingModelIndices = initialRanking.Keys.ToList();
+            m_remainingModelIndices = Enumerable.Range(0, crossValidatedModelPredictions.GetNumberOfColumns()).ToList();
 
             var currentError = double.MaxValue;
             var modelsToRemove = m_remainingModelIndices.Count - 1;
@@ -67,11 +65,11 @@ namespace SharpLearning.Ensemble.EnsembleSelectors
                 {
                     currentError = error;
                     m_bestModelIndices = m_remainingModelIndices.ToList();
-                    Trace.WriteLine(error);
+                    //Trace.WriteLine(error);
                 }
             }
 
-            Trace.WriteLine(string.Join(", ", m_bestModelIndices.ToArray()));
+            //Trace.WriteLine(string.Join(", ", m_bestModelIndices.ToArray()));
 
             return m_bestModelIndices.ToArray();
         }
@@ -112,22 +110,6 @@ namespace SharpLearning.Ensemble.EnsembleSelectors
             m_remainingModelIndices.Remove(bestIndex);
 
             return bestError;
-        }
-
-
-        Dictionary<int, double> GetInitialRanking(F64Matrix crossValidatedModelPredictions, double[] targets)
-        {
-            var ranking = new Dictionary<int, double>();
-            var currentPredictions = new double[crossValidatedModelPredictions.GetNumberOfRows()];
-
-            for (int i = 0; i < crossValidatedModelPredictions.GetNumberOfColumns(); i++)
-            {
-                crossValidatedModelPredictions.GetColumn(i, currentPredictions);
-                var error = m_metric.Error(targets, currentPredictions);
-                ranking.Add(i, error);
-            }
-
-            return ranking.OrderBy(v => v.Value).ToDictionary(v => v.Key, v => v.Value);
         }
     }
 }
