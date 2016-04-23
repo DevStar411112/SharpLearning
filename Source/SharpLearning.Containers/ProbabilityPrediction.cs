@@ -9,7 +9,14 @@ namespace SharpLearning.Containers
     /// </summary>
     public struct ProbabilityPrediction : IEquatable<ProbabilityPrediction>
     {
+        /// <summary>
+        /// 
+        /// </summary>
         public readonly double Prediction;
+
+        /// <summary>
+        /// 
+        /// </summary>
         public readonly Dictionary<double, double> Probabilities;
 
         /// <summary>
@@ -24,6 +31,11 @@ namespace SharpLearning.Containers
             Prediction = prediction;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
         public bool Equals(ProbabilityPrediction other)
         {
             if(!Equal(this.Prediction, other.Prediction)) { return false; }
@@ -41,6 +53,11 @@ namespace SharpLearning.Containers
             return true;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <returns></returns>
         public override bool Equals(object obj)
         {
             if(obj is ProbabilityPrediction)
@@ -48,17 +65,32 @@ namespace SharpLearning.Containers
             return false;
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="p1"></param>
+        /// <param name="p2"></param>
+        /// <returns></returns>
         public static bool operator ==(ProbabilityPrediction p1, ProbabilityPrediction p2)
         {
             return p1.Equals(p2);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="p1"></param>
+        /// <param name="p2"></param>
+        /// <returns></returns>
         public static bool operator !=(ProbabilityPrediction p1, ProbabilityPrediction p2)
         {
             return !p1.Equals(p2);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public override int GetHashCode()
         {
             return Prediction.GetHashCode() ^ Probabilities.GetHashCode();
