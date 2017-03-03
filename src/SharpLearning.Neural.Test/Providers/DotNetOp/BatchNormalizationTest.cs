@@ -16,9 +16,9 @@ namespace SharpLearning.Neural.Test.Providers.DotNetOp
         [TestMethod]
         public void BatchNormalization_Forward_Prototype_Timing()
         {
-            const int width = 64;
-            const int height = 64;
-            const int depth = 256;
+            const int width = 25;
+            const int height = 25;
+            const int depth = 32;
             const int batchSize = 128;
 
             var iterations = 10;
