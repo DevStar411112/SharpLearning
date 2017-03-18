@@ -15,7 +15,7 @@ namespace SharpLearning.Neural.Test.LayersNew
 
             var input = Variable.Create(1, 3, 3, 3);
             var sut = new BatchNormalizationLayer();
-            sut.Initialize(input, executor);
+            sut.Initialize(input, executor, new Random());
 
             GradientCheckTools.CheckLayer(sut, executor, input, 1e-4f, new Random(21));
         }
