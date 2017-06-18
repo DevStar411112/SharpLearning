@@ -40,7 +40,7 @@ namespace SharpLearning.Neural.Test.LayersNew
             net.Add(new DenseLayer(numberOfClasses));
             net.Add(new ActivationLayer(Neural.Activations.Activation.SoftMax));
 
-            var sut = new ClassificationNeuralNetLearner2(net, new AccuracyLoss());
+            var sut = new ClassificationNeuralNetLearner2(net, new LogLoss());
             var model = sut.Learn(observations, targets);
 
             var predictions = model.PredictProbability(observations);
