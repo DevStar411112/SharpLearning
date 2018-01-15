@@ -13,10 +13,11 @@ namespace SharpLearning.Backend.Cntk
         }
 
         public DeviceType DefaultDeviceType { get; }
-        
+
+        public IGraph CreateGraph() => new CntkGraph(DefaultDeviceType);
+
         private void DisposeManagedResources()
         {
-            // TODO: Insert managed dispose here
         }
 
         #region Dispose
