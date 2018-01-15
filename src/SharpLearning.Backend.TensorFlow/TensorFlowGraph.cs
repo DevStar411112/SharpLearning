@@ -1,4 +1,5 @@
-﻿using TensorFlow;
+﻿using System;
+using TensorFlow;
 
 namespace SharpLearning.Backend.TensorFlow
 {
@@ -9,11 +10,16 @@ namespace SharpLearning.Backend.TensorFlow
         public TensorFlowGraph(DeviceType defaultDeviceType)
         {
             DefaultDeviceType = defaultDeviceType;
+            // How do we specify device via TensorFlowSharp
             m_graph = new TFGraph();
         }
 
         public DeviceType DefaultDeviceType { get; }
 
+        public IOutputTensorSymbol Placeholder(DataType dataType, ReadOnlySpan<int> shape, string name, DeviceType deviceType)
+        {
+            return new TensorFlowPlaceholderOutputTensorSymbol(m_graph, dataType, shape, name);
+        }
 
         private void DisposeManagedResources()
         {
