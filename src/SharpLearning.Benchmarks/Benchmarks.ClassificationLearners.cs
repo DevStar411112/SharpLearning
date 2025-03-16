@@ -15,6 +15,9 @@ public static partial class Benchmarks
     [MemoryDiagnoser]
     public class ClassificationLearners
     {
+        readonly IReadOnlyDictionary<string, ILearner<double>> m_learners =
+            DefaultLearners.NameToClassificationLearner;
+
         // Data size for benchmarks.
         const int Rows = 1000;
         const int Cols = 10;
@@ -22,16 +25,6 @@ public static partial class Benchmarks
         const int MaxTargetValue = 10;
         F64Matrix m_features;
         double[] m_targets;
-
-        // Define learners here. Use default parameters for benchmarks.
-        readonly Dictionary<string, ILearner<double>> m_learners = new()
-        {
-            { nameof(ClassificationDecisionTreeLearner), new ClassificationDecisionTreeLearner() },
-            { nameof(ClassificationAdaBoostLearner), new ClassificationAdaBoostLearner() },
-            { nameof(ClassificationRandomForestLearner), new ClassificationRandomForestLearner() },
-            { nameof(ClassificationExtremelyRandomizedTreesLearner), new ClassificationExtremelyRandomizedTreesLearner() },
-            { nameof(ClassificationBinomialGradientBoostLearner), new ClassificationBinomialGradientBoostLearner() },
-        };
 
         [GlobalSetup]
         public void GlobalSetup()
